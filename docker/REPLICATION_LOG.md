@@ -10,17 +10,17 @@ ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/synthetic_demo.py, docker/shims/manual_cpf_data.py
 base_image: ros:noetic-ros-base-focal
-gpu_required: no
+gpu_required: "no"
 data: synthetic (wrenches generated from ground-truth contacts on the bundled object SDF models; paper rosbags on Google Drive are gone, HTTP 404)
 demo: upstream CPFGrasp (hex key, 5 trials) and upstream scope.main() (poker + wrench, 3 trials) on synthetic contacts; prints contact-location and in-hand pose errors vs ground truth
 run_command: docker build --progress=plain -t osrr/mmintlab__scope:demo . && docker run --rm --name osrr_scope osrr/mmintlab__scope:demo
 result: partial
-result_detail: Synthetic data only (bags gone). CPFGrasp hex key 5 trials: contact error 4.98 +- 1.26 mm (weighted mean; ML particle 3.73 +- 2.30 mm) vs paper 4.36 +- 0.8 mm. SCOPE 3 trials, reduced N_os=5/N_cs=10: E_agg 7.15 -> 5.26, wrench rot 25.6 -> 5.4 deg, poker 0.64 cm but 1/3 rot diverged (80 deg). Paper params, 2 trials: E_agg 5.38 -> 3.79 (paper 3.20). [demo] RESULT: PASS
+result_detail: "Synthetic data only (bags gone). CPFGrasp hex key 5 trials: contact error 4.98 +- 1.26 mm (weighted mean; ML particle 3.73 +- 2.30 mm) vs paper 4.36 +- 0.8 mm. SCOPE 3 trials, reduced N_os=5/N_cs=10: E_agg 7.15 -> 5.26, wrench rot 25.6 -> 5.4 deg, poker 0.64 cm but 1/3 rot diverged (80 deg). Paper params, 2 trials: E_agg 5.38 -> 3.79 (paper 3.20). [demo] RESULT: PASS"
 fixes: build rviz_voxelgrid_visuals_msgs (catkin) so models/*_vg.pkl unpickle; arc_utilities python src on PYTHONPATH (+tf2_geometry_msgs, ros_numpy); shim for missing module manual_cpf_data (FrankaArm is in franka_arm.py); upgrade pip (focal pip 20 cannot parse newer pyproject.toml); scipy 1.8.1 (focal 1.3 lacks Rotation.as_matrix); pin cvxpy 1.2.1 + osqp 0.6.2 / scs 3.2.0 / ecos 2.0.10; relax cvxpy EIGVAL_TOL (singular PSD QP rejected as non-DCP); stub ROS publishing/start_ros (blocks waiting for RViz)
 image_size: 2.86 GB
 build_minutes: 8
 work_minutes: 110
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
