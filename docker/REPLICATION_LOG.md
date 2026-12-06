@@ -130,7 +130,8 @@ PASS criterion: median CPFGrasp error below 1 cm, and SCOPE's final mean E_agg l
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/IROS/2022/repos/MMintLab__scope
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/MMintLab__scope.git
+cd MMintLab__scope
 docker build --progress=plain -t osrr/mmintlab__scope:demo .
 docker run --rm --name osrr_scope osrr/mmintlab__scope:demo
 # paper iteration counts (slow, ~8 min/trial):
